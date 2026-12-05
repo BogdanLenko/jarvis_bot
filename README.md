@@ -4,16 +4,20 @@ A personal AI assistant for Telegram powered by [OpenCode](https://opencode.ai),
 
 It bridges your Telegram chat to a locally running OpenCode server, letting you switch between AI agents and saved conversation contexts, send voice notes, photos, and documents, and receive files or live progress updates from long-running agent tasks.
 
+## Problems I was solving
+- **Secure remote access to the agent that is working on my own PC**
+- **Simple fast cross-platform UI, without building own solutions for streaming, data transfer and message render (with the help of telegram bot api)**
+
 ## Features
 
-- **Private single-user access** — Only responds to the configured `USER_TELEGRAM_ID`.
-- **Agents & Models (`/agent`)** — Switch between configured AI agents (OpenRouter / OpenCode providers) stored in SQLite via Prisma.
-- **Saved Contexts (`/new`, `/save_context`, `/context`)** — Start fresh OpenCode sessions, bookmark them by name, and switch back anytime.
+- **Private single-user access** - Only responds to the configured `USER_TELEGRAM_ID`.
+- **Agents & Models (`/agent`)** - Switch between configured AI agents (OpenRouter / OpenCode providers) stored in SQLite via Prisma.
+- **Saved Contexts (`/new`, `/save_context`, `/context`)** - Start fresh OpenCode sessions, bookmark them by name, and switch back anytime.
 - **Multimodal input**
-  - **Voice messages** — Transcribed to text via OpenRouter STT before being sent to the agent.
-  - **Photos & albums** — Forwarded to the agent as image attachments (with optional OCR prompt support).
-  - **Documents & file batches** — Downloaded to `DOWNLOAD_DIR` so the agent can inspect and process them locally.
-- **Local HTTP bridge (`http://localhost:3002`)** — A Hono server exposing `/api/send-message` and `/api/send-file` (paired with the agent skills in [`skills/`](./skills)) so the agent can stream progress updates and deliver generated files back to Telegram.
+  - **Voice messages** - Transcribed to text via OpenRouter STT before being sent to the agent.
+  - **Photos & albums** - Forwarded to the agent as image attachments (with optional OCR prompt support).
+  - **Documents & file batches** - Downloaded to `DOWNLOAD_DIR` so the agent can inspect and process them locally.
+- **Local HTTP bridge (`http://localhost:3002`)** - A Hono server exposing `/api/send-message` and `/api/send-file` (paired with the agent skills in [`skills/`](./skills)) so the agent can stream progress updates and deliver generated files back to Telegram.
 
 ## Tech Stack
 
